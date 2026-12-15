@@ -1,0 +1,3 @@
+import {describe,it,expect} from 'vitest';
+import {newLine,restore,validLine} from '../lib/workload';
+describe('workload foundation',()=>{it('requires a model',()=>expect(validLine(newLine('a'))).toBe(false));it('accepts complete input',()=>expect(validLine({...newLine('a'),model:'example'})).toBe(true));it('rejects invalid percentage',()=>expect(validLine({...newLine('a'),model:'example',prefix:101})).toBe(false));it('recovers malformed storage',()=>expect(restore('{')).toEqual([newLine('initial')]));it('restores drafts',()=>{const draft=[newLine('a')];expect(restore(JSON.stringify(draft))).toEqual(draft);});});
