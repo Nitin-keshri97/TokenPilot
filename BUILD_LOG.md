@@ -1,36 +1,58 @@
-# Build log
+Build log
 
 
 
-## Day 1 — 2026-12-15
+Day 1 — 2026-12-15
 
-**Hours worked:** 2 hours
-
-
-
-**Shipped today:** Initialized TokenPilot using Next.js and TypeScript with ChatGPT assistance. Implemented the landing page, manual workload builder, input validation, local draft persistence, and initial automated tests. Verified the application locally. All five tests passed, TypeScript checks passed, and the production build succeeded. Configured GitHub Actions and pushed two commits.
+Hours worked: 2 hours
 
 
 
-**Learned: I learned how to set up a Next.js project with TypeScript, validate workload inputs, run automated tests, and verify a production build. I also learned how to resolve ESLint warnings and maintain a clean Git history using meaningful commit messages.**
+Shipped today: Initialized TokenPilot using Next.js and TypeScript with ChatGPT assistance. Implemented the landing page, manual workload builder, input validation, local draft persistence, and initial automated tests. Verified the application locally. All five tests passed, TypeScript checks passed, and the production build succeeded. Configured GitHub Actions and pushed two commits.
 
 
 
-**Stuck on:** Encountered an ESLint configuration warning and resolved it. Official pricing research and cost calculations are not implemented yet.
+Learned: I learned how to set up a Next.js project with TypeScript, validate workload inputs, run automated tests, and verify a production build. I also learned how to resolve ESLint warnings and maintain a clean Git history using meaningful commit messages.
 
 
 
-**Tomorrow:** Research official model pricing, build the model catalog, define task-specific quality tiers, and implement the deterministic cost engine.
+Stuck on: Encountered an ESLint configuration warning and resolved it. Official pricing research and cost calculations are not implemented yet.
+
+
+
+Tomorrow: Research official model pricing, build the model catalog, define task-specific quality tiers, and implement the deterministic cost engine.
+
 
 
 ## Day 2 — 2026-12-16
 
-**Hours worked:** Pending actual user confirmation.
+**Hours worked:** 3 hours
 
-**Shipped today:** Added pricing catalog, deterministic engine foundation and preliminary results UI with ChatGPT assistance. The previous checkpoint passed 26 tests, lint, typecheck and production build. A follow-up patch enables verified OpenAI discount rates and provisional task tiers; local verification is pending.
+**Shipped today:**
+- Added a pricing catalog with 20 models across six AI providers.
+- Implemented dynamic provider-specific model selection.
+- Built a deterministic cost optimization engine with model replacement, caching, batch processing, routing and hypothetical committed-capacity discounts.
+- Integrated the cost engine with the savings dashboard.
+- Added monthly and annual savings calculations and per-workload recommendations.
+- Expanded automated test coverage from 5 to 31 tests.
+- Successfully passed all 31 tests, linting, TypeScript checks and production build.
+- Tested an optimization scenario showing estimated savings of 83.2%.
+- Updated pricing, architecture, model-tier and testing documentation.
 
-**Learned:** Pending user reflection.
+**Learned:**
+- How input and output token pricing affects LLM operating costs.
+- Why optimization discounts must be applied carefully to avoid double-counting.
+- How deterministic calculations can provide cost recommendations without additional LLM API expenses.
+- Why model quality requirements matter when recommending cheaper alternatives.
 
-**Stuck on:** Full provider pricing and independent quality evidence remain incomplete.
+**Stuck on:**
+- Complete official pricing verification across all providers.
+- Independent benchmark evidence for task-specific model suitability.
+- Separate browser verification of the routing strategy.
 
-**Tomorrow:** Finish evidence gaps and implement validated AI intake.
+**Tomorrow:**
+- Implement AI-powered plain-English workload intake.
+- Add structured output validation and editable workload previews.
+- Implement graceful fallback to manual input.
+- Add API cost controls and intake validation tests.
+- Continue pending pricing and quality-tier verification.
