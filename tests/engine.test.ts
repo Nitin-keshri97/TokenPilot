@@ -1,0 +1,26 @@
+import {describe,it,expect} from 'vitest';
+import {newLine} from '../lib/workload';
+import {monthly,optimize,modelKey,type Policy} from '../lib/engine/optimize';
+import type {ModelPrice} from '../lib/pricing/catalog';
+const a:ModelPrice={provider:'OpenAI',id:'a',segment:'flagship',input:10,output:20,cachedInput:2,cacheWrite:12,maxPricedInput:null,batch:{input:5,output:10,cachedInput:null},source:'fixture',checked:'fixture',note:''};
+const b:ModelPrice={...a,id:'b',segment:'small',input:2,output:4,cachedInput:null,batch:null};
+const w={...newLine('1'),model:'a',requests:1000,input:1000,output:500,prefix:50,batch:50};
+const evidence:Policy={evidence:[{provider:'OpenAI',model:'b',task:'Chat',tier:2,source:'synthetic fixture'}]};
+describe('deterministic engine',()=>{
+ it('calculates baseline',()=>expect(monthly(w,a)).toBe(20));
+ it('aggregates workloads',()=>expect(optimize([w,w],[a,b]).baseline).toBe(40));
+ it('does not recommend without evidence',()=>expect(optimize([w],[a,b]).savings).toBe(0));
+ it('selects cheaper eligible model',()=>expect(optimize([w],[a,b],evidence).cost).toBe(4));
+ it('annualizes savings',()=>expect(optimize([w],[a,b],evidence).annualSavings).toBe(192));
+ it('protects frontier quality',()=>expect(optimize([{...w,quality:'Must stay frontier'}],[a,b],evidence).cost).toBe(20));
+ it('checks task evidence',()=>expect(optimize([{...w,task:'Code generation'}],[a,b],evidence).cost).toBe(20));
+ it('rejects negative usage',()=>expect(()=>optimize([{...w,input:-1}],[a])).toThrow());
+ it('rejects unknown model',()=>expect(()=>optimize([{...w,model:'unknown'}],[a])).toThrow());
+ it('rejects invalid percentage',()=>expect(()=>optimize([{...w,batch:101}],[a])).toThrow());
+ it('applies partial batch',()=>expect(optimize([w],[a],{batch:[modelKey(a)]}).batch).toBe(5));
+ it('accounts for cache misses and writes',()=>expect(optimize([w],[a],{cache:{[modelKey(a)]:{minPrefix:100,hitRate:.8,writePrice:12}}}).caching).toBeCloseTo(3));
+ it('enforces cache minimum',()=>expect(optimize([w],[a],{cache:{[modelKey(a)]:{minPrefix:1000,hitRate:.8,writePrice:12}}}).caching).toBe(0));
+ it('reconciles disjoint cache and batch traffic',()=>{const r=optimize([w],[a],{batch:[modelKey(a)],cache:{[modelKey(a)]:{minPrefix:100,hitRate:.8,writePrice:12}}});expect(r.savings).toBeCloseTo(r.batch+r.caching);expect(r.caching).toBeCloseTo(1.5);});
+ it('does not reuse old model discounts after replacement',()=>expect(optimize([w],[a,b],{...evidence,batch:[modelKey(a)]}).batch).toBe(0));
+ it('keeps hypothetical discount separate',()=>expect(optimize([w],[a,b],evidence).committed).toBeCloseTo(.8));
+});
