@@ -15,7 +15,7 @@ export const catalog: readonly ModelPrice[] = [
       "cachedInput": 0.2
     },
     "cacheWrite": 10.0,
-    "maxPricedInput": null,
+    "maxPricedInput": 272000,
     "source": "https://developers.openai.com/api/docs/pricing",
     "checked": "2026-12-16",
     "note": "Standard short-context rates; long-context pricing not modeled yet."
@@ -33,7 +33,7 @@ export const catalog: readonly ModelPrice[] = [
       "cachedInput": 0.05
     },
     "cacheWrite": 2.5,
-    "maxPricedInput": null,
+    "maxPricedInput": 272000,
     "source": "https://developers.openai.com/api/docs/pricing",
     "checked": "2026-12-16",
     "note": "Standard short-context rates; long-context pricing not modeled yet."
@@ -51,7 +51,7 @@ export const catalog: readonly ModelPrice[] = [
       "cachedInput": 0.025
     },
     "cacheWrite": 1.25,
-    "maxPricedInput": null,
+    "maxPricedInput": 272000,
     "source": "https://developers.openai.com/api/docs/pricing",
     "checked": "2026-12-16",
     "note": "Standard short-context rates; long-context pricing not modeled yet."
@@ -69,7 +69,7 @@ export const catalog: readonly ModelPrice[] = [
       "cachedInput": 0.005
     },
     "cacheWrite": 0.125,
-    "maxPricedInput": null,
+    "maxPricedInput": 272000,
     "source": "https://developers.openai.com/api/docs/pricing",
     "checked": "2026-12-16",
     "note": "Standard short-context rates; long-context pricing not modeled yet."

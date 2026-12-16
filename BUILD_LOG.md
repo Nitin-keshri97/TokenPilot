@@ -22,3 +22,15 @@
 
 **Tomorrow:** Research official model pricing, build the model catalog, define task-specific quality tiers, and implement the deterministic cost engine.
 
+
+## Day 2 — 2026-12-16
+
+**Hours worked:** Pending actual user confirmation.
+
+**Shipped today:** Added pricing catalog, deterministic engine foundation and preliminary results UI with ChatGPT assistance. The previous checkpoint passed 26 tests, lint, typecheck and production build. A follow-up patch enables verified OpenAI discount rates and provisional task tiers; local verification is pending.
+
+**Learned:** Pending user reflection.
+
+**Stuck on:** Full provider pricing and independent quality evidence remain incomplete.
+
+**Tomorrow:** Finish evidence gaps and implement validated AI intake.

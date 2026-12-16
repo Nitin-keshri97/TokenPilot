@@ -13,8 +13,9 @@ export function optimizeLine(w:Workload,models:readonly ModelPrice[]=catalog,p:P
  const current:ModelPrice=found;
  const baseline=monthly(w,current);
  const required=w.quality==='Must stay frontier'?3:w.quality==='Good enough is fine'?2:1;
- const eligible=models.filter(m=>supported(w,m)&&p.evidence?.some(e=>e.provider===m.provider&&e.model===m.id&&e.task===w.task&&e.tier>=required&&!!e.source));
- const alternatives=eligible.filter(m=>modelKey(m)!==modelKey(current)).map(m=>({model:m.id,provider:m.provider,cost:monthly(w,m)})).sort((a,b)=>a.cost-b.cost).slice(0,3);
+ const tier=(m:ModelPrice)=>Math.max(0,...(p.evidence??[]).filter(e=>e.provider===m.provider&&e.model===m.id&&e.task===w.task&&!!e.source).map(e=>e.tier));
+ const eligible=models.filter(m=>supported(w,m)&&tier(m)>=required);
+ const alternatives=eligible.filter(m=>modelKey(m)!==modelKey(current)&&monthly(w,m)<baseline).map(m=>({model:m.id,provider:m.provider,cost:monthly(w,m)})).sort((a,b)=>a.cost-b.cost).slice(0,3);
  function segment(m:ModelPrice,share:number){
   const base=monthly(w,m)*share;
   const batchShare=m.batch&&p.batch?.includes(modelKey(m))?w.batch/100:0;
@@ -28,7 +29,7 @@ export function optimizeLine(w:Workload,models:readonly ModelPrice[]=catalog,p:P
   return {kind,model:m.id,provider:m.provider,share,cost:a.cost+b.cost,downgrade:kind==='replace'?modelSavings:0,routing:kind==='route'?modelSavings:0,caching:a.caching+b.caching,batch:a.batch+b.batch};
  }
  const options=[scenario(current,0,'retain')];
- for(const m of eligible){if(monthly(w,m)>=baseline)continue;options.push(scenario(m,1,'replace'));const share=p.routingShare??0;if(w.quality!=='Must stay frontier'&&m.segment==='small'&&share>0&&share<1)options.push(scenario(m,share,'route'));}
+ for(const m of models){if(!supported(w,m)||monthly(w,m)>=baseline)continue;if(tier(m)>=required)options.push(scenario(m,1,'replace'));const share=p.routingShare??0;if(w.quality!=='Must stay frontier'&&tier(current)>=required&&tier(m)>=1&&m.segment==='small'&&share>0&&share<1)options.push(scenario(m,share,'route'));}
  const best=options.reduce((a,b)=>b.cost<a.cost?b:a);
  return {id:w.id,baseline,...best,alternatives,savings:baseline-best.cost,annualSavings:(baseline-best.cost)*12,committed:best.cost*.2};
 }

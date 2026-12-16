@@ -140,3 +140,6 @@ Checked 2026-12-16. USD per million tokens. Null means not verified or not suppo
 - openai/gpt-oss-120b: input $0.33 / output $0.71 / cached input 0.17 / cache write None / batch None — https://console.groq.com/docs/model/openai/gpt-oss-120b — checked 2026-12-16. Groq model-specific card rates; general model list differs. Reconcile before final submission.
 - openai/gpt-oss-20b: input $0.17 / output $0.36 / cached input 0.09 / cache write None / batch None — https://console.groq.com/docs/model/openai/gpt-oss-20b — checked 2026-12-16. Groq model-specific card rates; general model list differs. Reconcile before final submission.
 
+
+## Day 2D verification update — 2026-12-16
+OpenAI four existing entries: standard short-context input/output/cache-read/write and Batch/Flex rates cross-checked against https://developers.openai.com/api/docs/pricing . Cache conditions: https://developers.openai.com/api/docs/guides/prompt-caching . Mistral five standard input/output rates cross-checked against https://docs.mistral.ai/inference/pricing ; exact aliases and discount conditions remain unverified. Other provider entries remain draft. No claim of complete catalog verification.
