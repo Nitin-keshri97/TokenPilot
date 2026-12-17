@@ -1,0 +1,2 @@
+# Intake prompt
+The complete executable system prompt is exported as `systemPrompt` in `lib/intake.ts`, including the dynamically inserted catalog. The user message is the unmodified description. JSON response format is requested; `parseIntake` independently validates required fields, enum values, catalog membership, numeric bounds and inferred field names. Invalid responses leave manual input intact. No AI is used for arithmetic.
