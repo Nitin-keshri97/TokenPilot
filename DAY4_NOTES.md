@@ -1,0 +1,3 @@
+# Day 4 — lead capture foundation
+
+POST /api/leads validates a bounded 4 KiB JSON body. Redis atomically limits submissions to 10 per bucket per UTC day and deduplicates normalized email for 90 days. Local/nontrusted IP requests share a bucket; production Vercel IP behavior needs verification. Duplicate submissions return the same success response to avoid exposing membership. Redis stores contact details privately for 90 days; no public report or email delivery is implemented in this phase. Do not use real customer data until retention and privacy controls are reviewed. Existing AI quota namespace is unchanged. Tests mock Redis; live verification is required.
