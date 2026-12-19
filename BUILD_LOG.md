@@ -89,3 +89,81 @@ Tomorrow: Research official model pricing, build the model catalog, define task-
 
 \*\*Tomorrow:\*\* Implement lead capture, persistent backend storage, transactional email delivery, and shareable public savings reports with dynamic social preview metadata.
 
+
+
+
+
+\## Day 4 — 2026-12-18
+
+
+
+\*\*Hours spent:\*\* 5 hours (including follow-up implementation and testing on December 19).
+
+
+
+\### Shipped
+
+\- Implemented lead capture with email and optional company, role, and spending information.
+
+\- Integrated persistent lead storage using Upstash Redis.
+
+\- Added server-side input validation, rate limiting, and duplicate submission protection.
+
+\- Integrated Resend for transactional savings emails.
+
+\- Verified actual email delivery in Gmail.
+
+\- Implemented shareable savings reports with unique URLs.
+
+\- Added dynamic 1200 × 630 Open Graph images and social metadata.
+
+\- Verified public report accessibility and dynamic image rendering.
+
+\- Increased automated test coverage from 44 to 63 tests.
+
+\- Passed all automated tests, linting, type checking, and production build.
+
+
+
+\### Learned
+
+\- How persistent Redis storage supports rate limiting and duplicate prevention.
+
+\- How transactional email APIs work and why sender verification matters.
+
+\- Why successful HTTP headers do not necessarily guarantee successful response body delivery.
+
+\- How Next.js dynamic routes and Open Graph image generation work.
+
+\- Why public reports must exclude personal information.
+
+
+
+\### Stuck
+
+\- Email delivery initially failed because of configuration and duplicate submission issues.
+
+\- Next.js linting rejected internal navigation using HTML anchor tags.
+
+\- PowerShell encoding introduced corrupted special characters.
+
+\- Dynamic image generation returned an empty HTTP response. The revised implementation buffers the generated PNG before returning it.
+
+\- Production email domain verification and deployed security testing remain pending.
+
+
+
+\### Tomorrow
+
+\- Deploy the application to Vercel.
+
+\- Configure production environment variables.
+
+\- Improve UI quality and mobile responsiveness.
+
+\- Run Lighthouse audits.
+
+\- Verify official model pricing and production security.
+
+\- Continue completing the required assignment documentation.
+
