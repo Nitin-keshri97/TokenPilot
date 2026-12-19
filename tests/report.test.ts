@@ -1,0 +1,6 @@
+import {describe,it,expect} from 'vitest';
+import {buildReport,validReportId} from '../lib/report';
+import {catalog} from '../lib/pricing/catalog';
+import {newLine} from '../lib/workload';
+const m=catalog[0];const line={...newLine('private-id'),provider:m.provider,model:m.id,input:100,output:20};
+describe('public reports',()=>{it('calculates server totals',()=>{const r=buildReport([line]);expect(r.baseline).toBeGreaterThan(0);expect(r.annualSavings).toBeCloseTo(r.savings*12);});it('strips personal fields and ids',()=>{const r=buildReport([{...line,email:'private@example.com',company:'private-company',role:'private-role',baseline:999999}]);expect(JSON.stringify(r)).not.toContain('private');expect(r.results[0].id).toBe('1');expect(r.baseline).not.toBe(999999);});it('rejects empty or oversized arrays',()=>{expect(()=>buildReport([])).toThrow();expect(()=>buildReport(Array(21).fill(line))).toThrow();});it('rejects invalid model and negative usage',()=>{expect(()=>buildReport([{...line,model:'unknown'}])).toThrow();expect(()=>buildReport([{...line,requests:-1}])).toThrow();});it('validates opaque ids',()=>{expect(validReportId('a'.repeat(32))).toBe(true);expect(validReportId('../secret')).toBe(false);});});

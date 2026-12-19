@@ -1,0 +1,6 @@
+import {randomBytes} from 'node:crypto';
+import {validReportId,type Report} from './report';
+import {reservationScript} from './intake-quota';
+async function redis(command:unknown[]){const url=process.env.UPSTASH_REDIS_REST_URL,token=process.env.UPSTASH_REDIS_REST_TOKEN;if(!url?.startsWith('https://')||!token)throw new Error('Storage unavailable');const res=await fetch(url,{method:'POST',headers:{Authorization:`Bearer ${token}`,'Content-Type':'application/json'},body:JSON.stringify(command),cache:'no-store',signal:AbortSignal.timeout(5000)});if(!res.ok)throw new Error('Storage unavailable');const data=await res.json();if(data.error||!('result' in data))throw new Error('Storage unavailable');return data.result;}
+export async function saveReport(report:Report,bucket:string){const allowed=await redis(['EVAL',reservationScript,1,'tokenpilot:report:quota',bucket,1000,20]);if(allowed===0)return null;if(allowed!==1)throw new Error('Quota unavailable');const id=randomBytes(16).toString('hex');if(await redis(['SET',`tokenpilot:report:v1:${id}`,JSON.stringify(report),'EX',7776000,'NX'])!=='OK')throw new Error('Storage unavailable');return id;}
+export async function readReport(id:string):Promise<Report|null>{if(!validReportId(id))return null;const raw=await redis(['GET',`tokenpilot:report:v1:${id}`]);return raw===null?null:JSON.parse(raw);}
