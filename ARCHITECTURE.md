@@ -1,14 +1,25 @@
-# Architecture — initial proposal
+# Architecture
 ```mermaid
 flowchart TD
- A[Browser] --> B[Manual workload form]
- A --> C[Future server intake]
- C --> D[Schema validation and user review]
- D --> B
- B --> E[Future deterministic cost engine]
- E --> F[Report]
- F --> G[Future storage and email]
+ A[Browser and local draft] --> B[Manual workload review]
+ A --> C[Next.js intake API]
+ C --> D[Redis atomic quota]
+ D --> E[Groq JSON extraction]
+ E --> F[Schema validation]
+ F --> B
+ B --> G[Deterministic optimizer]
+ G --> H[Savings dashboard]
+ H --> I[Report API: recompute and sanitize]
+ I --> J[Redis report storage]
+ J --> K[Public report and PNG]
+ H --> L[Lead API]
+ L --> M[Redis lead storage]
+ L --> N[Resend]
 ```
-Next.js and TypeScript allow a shared domain model and server-only secrets. The implemented checkpoint contains only the browser form and validation. Future intake will use bounded input/output, timeout, persistent rate limits and atomic budget reservation. At 10,000 reports/day, stateless computation and indexed report storage are proposed; load testing is pending.
+Next.js and TypeScript share domain validation across browser and server; CSS avoids a large UI dependency. Redis supplies persistent atomic quotas and expiring records. Groq is only used for extraction; arithmetic runs locally and is recomputed for public reports. Leads are separate from public reports.
 
-Workload form -> validation -> deterministic optimizer with explicit policy -> results. Compare retain, replacement and eligible routing scenarios; apply batch to eligible traffic and caching only to remaining traffic, then select the lowest estimated cost. Meterline discount is shown separately. No network calls are needed for calculations. See ENGINE_NOTES.md and MODEL_TIERS.md for assumptions and gaps.
+## Bounds
+Intake accepts 10–2000 characters, 12 KB body, at most five extracted workloads, 1800 completion tokens and a 15-second provider timeout. Redis requests time out after five seconds. Atomic UTC-day reservation allows 100 global calls and five per client bucket, reserving $0.05 each under the assumed provider rates ($5/day). Actual billing and trusted proxy behavior require production verification. No refunds on failures. Manual entry remains available. Reports and leads expire after 90 days; report creation is capped at 1000/day globally and 20/client. Leads are capped at 10/client/day. Public report IDs are random 128-bit values. Email summaries are client supplied and validated, not recomputed; report totals are recomputed.
+
+## 10,000 reports/day
+Raise report quota only after load testing, separate read/write rate limits, use a queue for email with idempotent retries, monitor Redis operations and retention, cache immutable report images, and measure p95 latency and error rates. Keep intake budget independent of report volume. Add abuse monitoring and verified sender domain before opening public email. Current system has not been load tested at this scale.
