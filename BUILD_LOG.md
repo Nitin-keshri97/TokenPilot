@@ -167,3 +167,69 @@ Tomorrow: Research official model pricing, build the model catalog, define task-
 
 \- Continue completing the required assignment documentation.
 
+&#x20; ## Day 5 — 2026-12-19
+
+
+
+\*\*Hours spent:\*\* 5 hours
+
+
+
+\### Shipped
+
+\- Refined the landing page and application interface.
+
+\- Improved responsive styling and form accessibility.
+
+\- Fixed encoding issues in public reports.
+
+\- Deployed TokenPilot to Vercel.
+
+\- Configured production environment variables.
+
+\- Verified production AI workload extraction.
+
+\- Tested zero-savings and positive-savings scenarios.
+
+\- Verified production lead capture and duplicate protection.
+
+\- Tested dynamic Open Graph image generation in an unauthenticated browser session.
+
+\- Passed all 63 automated tests, linting, type checking, and production build.
+
+
+
+\### Learned
+
+\- How to deploy a Next.js application using Vercel.
+
+\- How production environment variables differ from local configuration.
+
+\- Why model assumptions must be transparent in cost estimation.
+
+\- How to validate deployed API functionality and public report endpoints.
+
+
+
+\### Stuck
+
+\- Production email delivery required additional configuration.
+
+\- Official pricing and model suitability evidence remained incomplete.
+
+\- Customer interviews had not yet been conducted.
+
+
+
+\### Tomorrow
+
+\- Complete production email verification.
+
+\- Run mobile Lighthouse audits.
+
+\- Verify pricing sources.
+
+\- Complete mandatory technical and business documentation.
+
+\- Prepare the final submission.
+
